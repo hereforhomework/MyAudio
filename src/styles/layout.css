@@ -1,0 +1,114 @@
+/* Phones: top bar, content, player, then tabs along the bottom. */
+.layout { display: flex; flex-direction: column; min-height: 100dvh; }
+.layout__sidebar { display: contents; }
+
+.layout__main {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem var(--app-gutter) 2rem;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(0.75rem + env(safe-area-inset-top)) var(--app-gutter) 0.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--app-font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.brand__mark { width: 1.75rem; height: 1.75rem; color: var(--accent); }
+.brand__core { fill: currentColor; }
+.brand__ring { fill: currentColor; fill-opacity: 0.28; }
+
+.nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  order: 3;
+  display: flex;
+  height: var(--app-nav-height);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--border);
+  background: var(--background);
+}
+
+.nav__link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: color 150ms, background-color 150ms;
+}
+
+.nav__link[aria-current="page"] { color: var(--accent); }
+
+@media (hover: hover) {
+  .nav__link:hover { color: var(--foreground); }
+  .nav__link[aria-current="page"]:hover { color: var(--accent); }
+}
+
+/* Tablets and phones on their side: a narrow rail on the left. */
+@media (min-width: 768px) {
+  .layout {
+    display: grid;
+    grid-template: "sidebar main" 1fr "player player" auto / 5.5rem minmax(0, 1fr);
+  }
+
+  .layout__sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    grid-area: sidebar;
+    flex-direction: column;
+    align-self: start;
+    gap: 1rem;
+    padding: 1rem 0.5rem;
+  }
+
+  .layout__main { grid-area: main; padding-block: 2rem 3rem; border-left: 1px solid var(--border); }
+
+  .topbar { flex-direction: column; gap: 0.5rem; padding: 0; }
+  .brand__name { display: none; }
+
+  .nav {
+    position: static;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .nav__link { flex: none; padding: 0.625rem 0.25rem; border-radius: 0.75rem; }
+  .nav__link[aria-current="page"] { background: var(--surface-secondary); }
+}
+
+/* Desktops: a full sidebar with the name and labels in a row. */
+@media (min-width: 1100px) {
+  .layout { grid-template-columns: 15rem minmax(0, 1fr); }
+  .layout__sidebar { gap: 1.75rem; padding: 1.5rem 1rem; }
+  .topbar { flex-direction: row; padding-left: 0.75rem; }
+  .brand__name { display: inline; }
+
+  .nav__link {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 0.7rem 0.875rem;
+    font-size: 0.9375rem;
+  }
+}

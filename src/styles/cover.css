@@ -1,0 +1,30 @@
+/* Generated artwork (components/Cover.jsx). Each palette is a background and a ring colour. */
+.cover { display: block; width: 100%; aspect-ratio: 1; border-radius: 12%; }
+.cover--round { border-radius: 50%; }
+
+.cover__background { fill: var(--cover-background); }
+.cover__ring { fill: var(--cover-rings); fill-opacity: 0.13; transform-box: fill-box; transform-origin: center; }
+.cover__core { fill: var(--cover-rings); }
+
+.cover--0 { --cover-background: #4a1f3d; --cover-rings: #ffb37a; }
+.cover--1 { --cover-background: #12403f; --cover-rings: #8fe0c0; }
+.cover--2 { --cover-background: #262a63; --cover-rings: #a9b4ff; }
+.cover--3 { --cover-background: #5a1730; --cover-rings: #ff9db0; }
+.cover--4 { --cover-background: #2f3d17; --cover-rings: #d2e07a; }
+.cover--5 { --cover-background: #6a2a12; --cover-rings: #ffd7a3; }
+.cover--6 { --cover-background: #123a5c; --cover-rings: #8fd0f5; }
+.cover--7 { --cover-background: #43206a; --cover-rings: #e3a5ff; }
+
+/* While playing, a wave travels outwards from the centre. The largest ring is drawn first. */
+.cover--playing .cover__ring { animation: cover-wave 2.8s ease-in-out infinite; }
+.cover--playing .cover__ring:nth-of-type(6) { animation-delay: 0s; }
+.cover--playing .cover__ring:nth-of-type(5) { animation-delay: 0.15s; }
+.cover--playing .cover__ring:nth-of-type(4) { animation-delay: 0.3s; }
+.cover--playing .cover__ring:nth-of-type(3) { animation-delay: 0.45s; }
+.cover--playing .cover__ring:nth-of-type(2) { animation-delay: 0.6s; }
+.cover--playing .cover__ring:nth-of-type(1) { animation-delay: 0.75s; }
+
+@keyframes cover-wave {
+  0%, 60%, 100% { transform: scale(1); }
+  25% { transform: scale(1.09); }
+}

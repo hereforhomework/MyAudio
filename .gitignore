@@ -1,0 +1,7 @@
+node_modules/
+dist/
+originals/
+# Your library is private: it goes to Supabase, never to GitHub.
+audio/*
+!audio/.gitkeep
+tracks.json

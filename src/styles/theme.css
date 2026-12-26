@@ -1,0 +1,29 @@
+/* Colours, fonts and sizes. The names without "app" are HeroUI's own theme variables. */
+.dark {
+  --background: oklch(0.185 0.028 325);
+  --foreground: oklch(0.955 0.012 60);
+  --surface: oklch(0.225 0.032 325);
+  --surface-secondary: oklch(0.265 0.035 325);
+  --overlay: oklch(0.27 0.036 325);
+  --muted: oklch(0.74 0.03 335);
+  --default: oklch(0.3 0.038 325);
+  --border: oklch(0.32 0.036 325);
+  --field-background: oklch(0.235 0.033 325);
+  --accent: oklch(0.82 0.13 62);
+  --accent-foreground: oklch(0.22 0.05 40);
+  --field-border-width: 1px;
+  --field-border: var(--border);
+
+  --app-font-body: "Be Vietnam Pro", system-ui, sans-serif;
+  --app-font-display: "Bricolage Grotesque Variable", var(--app-font-body);
+  --app-gutter: 1rem;
+  --app-nav-height: calc(3.75rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  .dark { --app-gutter: 2rem; }
+}
+
+@media (min-width: 1100px) {
+  .dark { --app-gutter: 3rem; }
+}

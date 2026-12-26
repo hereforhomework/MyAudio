@@ -10,7 +10,8 @@
 .seek__time { min-width: 3.25rem; color: var(--muted); font-size: 0.75rem; font-variant-numeric: tabular-nums; text-align: right; }
 .seek__time--end { text-align: left; }
 .seek__slider { flex: 1; }
-.seek .slider__track { height: 0.375rem; border-radius: 1rem; }
+/* The side borders are half the dot, so the dot stops exactly at both ends of the line. */
+.seek .slider__track { height: 0.375rem; border-inline-width: 0.5rem; border-radius: 1rem; }
 /* A thin line, but a tall area to press. */
 .seek .slider__track::before { position: absolute; inset: -1rem 0; content: ""; }
 .seek .slider__thumb { width: 1.5rem; height: 2rem; background: transparent; }

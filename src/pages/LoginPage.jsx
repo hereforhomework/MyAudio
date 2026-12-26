@@ -4,7 +4,7 @@ import Brand from '../components/Brand.jsx';
 import Cover from '../components/Cover.jsx';
 import { login } from '../lib/library.js';
 
-export default function LoginPage({ config, error, onLogin }) {
+export default function LoginPage({ config, onLogin }) {
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -35,7 +35,7 @@ export default function LoginPage({ config, error, onLogin }) {
         </TextField>
         <Button type="submit" size="lg" fullWidth isDisabled={!config || missing || busy}>Log in</Button>
         <p role="status" className="login__message">
-          {missing ? 'Supabase is not connected yet. See "First-time setup" in README.md.' : message || error}
+          {missing ? 'Supabase is not connected yet. See "First-time setup" in README.md.' : message}
         </p>
       </form>
     </main>

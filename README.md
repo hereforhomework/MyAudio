@@ -9,7 +9,7 @@ A personal audio library. GitHub Pages hosts the site; Supabase keeps the audio 
    and "Auto Confirm User" ticked. This password is your login.
 4. Put the Project URL and the **publishable** key in `config.json`. These two are safe to publish.
    Never put a secret or service_role key there.
-5. `npm run upload`
+5. On your PC, install Node.js 22 or newer, then run `npm install` and `npm run upload`.
 6. Commit and push. On GitHub: Settings > Pages > Source: **GitHub Actions**.
 
 Only changes to the site itself need a push. Audio and details do not.
@@ -18,6 +18,9 @@ Only changes to the site itself need a push. Audio and details do not.
 1. Copy audio or video files into `audio/`.
    Name a file `Artist - Title.m4a` to set the artist.
 2. `npm run upload`. It runs `npm run sync` first, which converts the files and updates `tracks.json`.
+
+Moving to another PC? Copy `tracks.json` along with `audio/`. Without it, `npm run upload` adds a second copy
+of audio that is already online.
 
 To change a title, artist, tags or description before uploading, run `npm run sync` by itself,
 edit `tracks.json`, then run `npm run upload`.

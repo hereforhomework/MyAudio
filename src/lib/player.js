@@ -67,6 +67,8 @@ export function stop() {
   audio.removeAttribute('src');
   audio.load();
   track = null;
+  // Removes the lock screen and media key entry.
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = null;
   resetSleep();
   update({ track: null, playing: false, time: 0, duration: 0, error: '' });
 }

@@ -1,5 +1,5 @@
 // Everything that talks to Supabase: login, the list of audio, and the files. Also used by scripts/upload.js.
-import { createClient } from '@supabase/supabase-js';
+import { createClient, isAuthRetryableFetchError } from '@supabase/supabase-js';
 import { Upload } from 'tus-js-client';
 import { slugify, parseTags, formatName, retry } from './common.js';
 
@@ -10,7 +10,9 @@ const LINK_SECONDS = 7 * 24 * 3600;
 let client;
 let email;
 let project;
+// Calling it again starts afresh. The old client would repeat a failed login refresh for a minute.
 export function connect(config) {
+  client?.auth.dispose();
   project = config.supabase;
   email = project.email;
   client = createClient(project.url, project.key);
@@ -24,7 +26,12 @@ const unwrap = ({ data, error }) => {
 const table = () => client.from('tracks');
 const files = () => client.storage.from('audio');
 
-export const isLoggedIn = async () => Boolean(unwrap(await client.auth.getSession()).session);
+// Throws when the server cannot be reached, because that says nothing about the login.
+export async function isLoggedIn() {
+  const { data, error } = await client.auth.getSession();
+  if (isAuthRetryableFetchError(error)) throw error;
+  return Boolean(data.session);
+}
 export const logout = () => client.auth.signOut({ scope: 'local' });
 export async function login(password) {
   const { error } = await client.auth.signInWithPassword({ email, password });

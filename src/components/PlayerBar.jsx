@@ -1,4 +1,7 @@
+import { Button } from '@heroui/react';
+import { X } from 'lucide-react';
 import { usePlayer } from '../hooks/usePlayer.js';
+import { stop } from '../lib/player.js';
 import { artistOf, trackHref } from '../lib/tracks.js';
 import Cover from './Cover.jsx';
 import { PlayerOptions, SeekBar, Transport } from './PlayerControls.jsx';
@@ -24,6 +27,7 @@ export default function PlayerBar({ route }) {
         <SeekBar />
       </div>
       <PlayerOptions />
+      <Button isIconOnly variant="ghost" aria-label="Close player" onPress={stop}><X className="icon" /></Button>
       {error && <StatusAlert tone="warning" text={error} />}
     </section>
   );

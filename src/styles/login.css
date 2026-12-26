@@ -1,3 +1,7 @@
+/* Shown in place of the app when loading fails. */
+.retry { display: grid; align-content: center; justify-items: center; gap: 1rem; min-height: 100dvh; padding: 1.5rem; text-align: center; }
+.retry__detail { color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+
 .login { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 100dvh; }
 
 /* The square artwork is cropped to fill whatever space it gets. */

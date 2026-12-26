@@ -11,6 +11,7 @@ import BulkEditPage from './pages/BulkEditPage.jsx';
 import EditPage from './pages/EditPage.jsx';
 import LibraryPage from './pages/LibraryPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
+import RetryPage from './pages/RetryPage.jsx';
 import TrackPage from './pages/TrackPage.jsx';
 import UploadPage from './pages/UploadPage.jsx';
 
@@ -23,39 +24,61 @@ const getJson = async (url) => {
 export default function App() {
   const [config, setConfig] = useState(null);
   const [tracks, setTracks] = useState(null);
-  const [authed, setAuthed] = useState(false);
+  // Null until the saved login has been checked.
+  const [authed, setAuthed] = useState(null);
+  // Why loading failed, and how many times "Try again" was pressed.
   const [error, setError] = useState('');
+  const [attempt, setAttempt] = useState(0);
   const [filter, setFilter] = useState({ query: '', tag: '', sort: 'newest' });
   // Ids of the audio ticked in the library, or null when not selecting.
   const [selected, setSelected] = useState(null);
   const route = useHashRoute();
 
   useEffect(() => {
-    getJson('config.json').then(async (c) => {
-      if (c.supabase?.url) connect(c);
-      setConfig(c);
-      if (c.supabase?.url) setAuthed(await isLoggedIn());
-    }).catch((e) => setError(e.message));
-  }, []);
+    if (authed) return;
+    (async () => {
+      const c = config || await getJson('config.json');
+      if (!config) {
+        if (c.supabase?.url) connect(c);
+        setConfig(c);
+      }
+      setAuthed(Boolean(c.supabase?.url) && await isLoggedIn());
+    })().catch((e) => setError(e.message));
+  }, [attempt]);
 
   useEffect(() => {
-    if (authed) listTracks().then(setTracks).catch((e) => { setError(e.message); setAuthed(false); });
-  }, [authed]);
-
-  if (!authed) return <LoginPage config={config} error={error} onLogin={() => { setError(''); setAuthed(true); }} />;
+    if (!authed) return;
+    listTracks().then(setTracks).catch(async (e) => {
+      // Only a login that has really ended goes back to the password screen.
+      if (await isLoggedIn().catch(() => true)) setError(e.message);
+      else setAuthed(false);
+    });
+  }, [authed, attempt]);
 
   const logout = () => {
     stop();
     signOut();
     setTracks(null);
     setSelected(null);
+    setError('');
     setAuthed(false);
   };
+
+  const retry = () => {
+    if (config?.supabase?.url) connect(config);
+    setError('');
+    setAttempt((n) => n + 1);
+  };
+
+  if (error) return <RetryPage error={error} onRetry={retry} onLogout={config?.supabase?.url ? logout : null} />;
+  const spinner = <div className="loading"><Spinner aria-label="Loading" /></div>;
+  if (authed === null) return spinner;
+  if (!authed) return <LoginPage config={config} onLogin={() => setAuthed(true)} />;
 
   const replaceTracks = (saved) => setTracks((all) => all.map((t) => saved.find((s) => s.id === t.id) || t));
 
   const renderPage = () => {
-    if (!tracks) return <div className="loading"><Spinner aria-label="Loading" /></div>;
+    if (!tracks) return spinner;
     const { page, id } = route;
     if (page === 'artists') return <ArtistsPage tracks={tracks} />;
     if (page === 'artist') return <ArtistPage tracks={tracks} name={id} />;

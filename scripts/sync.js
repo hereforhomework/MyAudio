@@ -18,7 +18,11 @@ const CONVERT = ['.mp3', '.mp4', '.ogg', '.opus', '.wav', '.aac', '.flac', '.web
 // Files that could not be converted stay in the library in their own format.
 const AUDIO = ['.m4a', '.mp3', '.ogg', '.opus', '.wav'];
 
-const old = JSON.parse(await readFile(index, 'utf8'));
+// A new PC has no tracks.json yet. Any other problem stops here, so saved details are never overwritten.
+const old = JSON.parse(await readFile(index, 'utf8').catch((err) => {
+  if (err.code === 'ENOENT') return '[]';
+  throw err;
+}));
 
 // Converts everything else to M4A. AAC audio is copied unchanged; other formats are re-encoded.
 for (const name of await readdir(dir)) {
